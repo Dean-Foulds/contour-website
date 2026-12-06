@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Contour — Speed, gradient and elevation, on your footage</title>
+<meta name="description" content="A free Android app that overlays speed, gradient, elevation and heart rate from your GPS watch, bike computer or phone onto your cycling, skiing, running and motorbike videos. Rendered on your phone, with no uploads.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -252,6 +253,18 @@
   .feature-small h3 { font-size: 1.05rem; margin-bottom: 8px; }
   .feature-small p { color: var(--muted); font-size: 0.9rem; }
 
+  .use-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+  }
+  .feature-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 20px;
+    margin-top: 20px;
+  }
+
   /* ---------- SCREENSHOTS ---------- */
   .screenshots-grid {
     display: grid;
@@ -422,9 +435,9 @@
 <section class="hero">
   <div class="wrap hero-grid">
     <div>
-      <div class="eyebrow">// for cycling, skiing, and anything with a GPS trace</div>
+      <div class="eyebrow">// for cycling, skiing, running, motorbiking and anything with a GPS trace</div>
       <h1>Your GPS data,<br>burned into<br>the <span class="accent">footage</span>.</h1>
-      <p class="lede">Contour overlays speed, gradient and elevation from your GPS device straight onto your footage — rendered entirely on your phone. No uploads, no cloud, nothing leaves your device.</p>
+      <p class="lede">Contour overlays speed, gradient, elevation and more from your GPS watch, bike computer or phone straight onto your footage — the climb, the powder run, the long run or the mountain pass. Rendered entirely on your phone. No uploads, no cloud, nothing leaves your device.</p>
       <div class="cta-row">
         <a class="btn btn-primary" href="mailto:admin@contour-map.com?subject=Notify%20me%20when%20Contour%20launches">Get notified at launch</a>
         <a class="btn btn-ghost" href="#how">See how it works</a>
@@ -472,7 +485,7 @@
   <div class="wrap">
     <div class="stat"><b>0</b> uploads — everything renders on-device</div>
     <div class="stat"><b>6</b> languages, with more on the way</div>
-    <div class="stat"><b>8</b> overlay layouts to choose from</div>
+    <div class="stat"><b>6</b> overlay styles to pick from</div>
     <div class="stat"><b>30s</b> segments, ready for Strava</div>
   </div>
 </div>
@@ -488,7 +501,7 @@
       <div class="step">
         <div class="num mono">01</div>
         <h3>Pick your files</h3>
-        <p>A FIT file from your Garmin or GPS device, and the matching video clip straight from your camera.</p>
+        <p>A FIT or GPX file from your Garmin or other GPS watch, bike computer or phone app (Strava works too), and the matching video clip straight from your camera.</p>
       </div>
       <div class="step">
         <div class="num mono">02</div>
@@ -499,6 +512,34 @@
         <div class="num mono">03</div>
         <h3>Generate</h3>
         <p>Your footage renders right there on your phone, overlay baked in, ready to view, share, or split for Strava.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="made-for">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">// made for</div>
+      <h2>If it records a GPS trace, it goes on the footage.</h2>
+      <p>Bring a FIT or GPX file from any watch, bike computer or app, plus the video from the same outing.</p>
+    </div>
+    <div class="use-grid">
+      <div class="feature-small">
+        <h3>Cycling</h3>
+        <p>Road, gravel or mountain bike. Show the climb, the gradient and your speed on the descent, with heart rate and cadence when your sensors record them.</p>
+      </div>
+      <div class="feature-small">
+        <h3>Skiing and snowboarding</h3>
+        <p>Speed, altitude and gradient on every run, taken from your watch or phone track and synced to your helmet-cam or phone footage.</p>
+      </div>
+      <div class="feature-small">
+        <h3>Running</h3>
+        <p>Road or trail: speed, elevation and heart rate from your watch, laid over your footage.</p>
+      </div>
+      <div class="feature-small">
+        <h3>Motorcycling</h3>
+        <p>Speed and gradient over your helmet-cam or handlebar footage, in km/h or mph, on a dial, a strip or bars.</p>
       </div>
     </div>
   </div>
@@ -538,6 +579,21 @@
         <span class="lang-pill">Deutsch</span>
         <span class="lang-pill">Español</span>
         <span class="lang-pill">ไทย</span>
+      </div>
+    </div>
+
+    <div class="feature-row">
+      <div class="feature-small">
+        <h3>Six overlay styles</h3>
+        <p>Classic Outline, Boxed and Minimal, plus a speedometer Dial, a full-width Strip and Bars. Choose a colour theme and where it sits on screen.</p>
+      </div>
+      <div class="feature-small">
+        <h3>Cadence buddy</h3>
+        <p>On rides with cadence data, an optional cartoon rider (a girl, a boy, a hedgehog or a fox) pedals in time with your real cadence and stops when you coast.</p>
+      </div>
+      <div class="feature-small">
+        <h3>Free, no subscription</h3>
+        <p>Free with one small banner ad. A one-off purchase removes the ads and the "Made with Contour" watermark. No account, no subscription.</p>
       </div>
     </div>
   </div>
@@ -590,6 +646,8 @@
   </div>
 </section>
 
+<!-- LAUNCH DAY: replace both "Get notified at launch" buttons and the "Coming to" badge with a link to
+     https://play.google.com/store/apps/details?id=com.contourmap.contour (only once the app is live on Google Play) -->
 <section class="closing">
   <div class="wrap">
     <h2>Ready when you are.</h2>
