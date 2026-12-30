@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Contour — Speed, gradient and elevation, on your footage</title>
-<meta name="description" content="A free Android app that overlays speed, gradient, elevation and heart rate from your GPS watch, bike computer or phone onto your cycling, skiing, running and motorbike videos. Rendered on your phone, with no uploads.">
+<meta name="description" content="A free Android app that puts speed, height, a small map and more from a GPS file onto your flight, train, cycling, skiing, running and motorbike videos. Made on your phone: your video and GPS file are never uploaded.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -255,7 +255,7 @@
 
   .use-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
     gap: 20px;
   }
   .feature-row {
@@ -268,7 +268,7 @@
   /* ---------- SCREENSHOTS ---------- */
   .screenshots-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
     gap: 20px;
   }
   .screenshot-card {
@@ -281,9 +281,10 @@
     display: block;
     width: 100%;
     height: auto;
-    aspect-ratio: 9 / 19.5;
-    object-fit: cover;
-    background: var(--surface-2);
+    aspect-ratio: 9 / 18;
+    object-fit: contain;
+    object-position: top;
+    background: #141414;
   }
   .screenshot-caption {
     padding: 14px 16px;
@@ -302,24 +303,28 @@
     color: var(--muted);
   }
 
-  /* ---------- VIDEO ---------- */
-  .video-card {
+  /* ---------- FLIGHT REPLAY, STYLES ---------- */
+  .replay-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1.1fr;
+    gap: 28px;
+    align-items: start;
+  }
+  .clip, .style-card {
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: 4px;
     overflow: hidden;
-    width: 100%;
-    margin-top: 24px;
   }
-  .video-card video {
-    display: block;
-    width: 100%;
-    height: auto;
-    max-height: 640px;
-    object-fit: contain;
-    background: #000;
-    margin: 0 auto;
-  }
+  .clip video { display: block; width: 100%; aspect-ratio: 9 / 16; background: #000; }
+  .clip figcaption, .style-card figcaption { padding: 12px 16px; font-size: 0.88rem; color: var(--muted); }
+  .replay-points { display: grid; gap: 28px; }
+  .replay-points h3 { font-size: 1.15rem; margin-bottom: 6px; }
+  .replay-points p { color: var(--muted); font-size: 0.95rem; }
+  .styles-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .style-card img { display: block; width: 100%; height: auto; }
+  .fine { margin-top: 24px; color: var(--muted); font-size: 0.85rem; max-width: 760px; }
+  a.inline { color: var(--blue); text-decoration: underline; }
 
   /* ---------- PLAY STORE BADGE ---------- */
   .store-badge {
@@ -393,6 +398,7 @@
   }
   footer .foot-links {
     display: flex;
+    flex-wrap: wrap;
     gap: 22px;
     font-size: 0.85rem;
     color: var(--muted);
@@ -405,6 +411,9 @@
     .hero h1 { font-size: 2.3rem; }
     .steps { grid-template-columns: 1fr; }
     .features-grid { grid-template-columns: 1fr; }
+    .replay-grid { grid-template-columns: 1fr 1fr; gap: 16px; }
+    .replay-points { grid-column: 1 / -1; }
+    .styles-grid { grid-template-columns: 1fr; }
     .navlinks { display: none; }
   }
 
@@ -425,8 +434,10 @@
       Contour
     </div>
     <div class="navlinks">
+      <a href="#replay">Flight replay</a>
       <a href="#how">How it works</a>
       <a href="#features">Features</a>
+      <a href="https://plannerzeroone.com/guide/contour">User guide</a>
       <a href="https://play.google.com/store/apps/details?id=com.contourmap.contour">Get the app</a>
       <a href="mailto:admin@contour-map.com">Contact</a>
     </div>
@@ -436,12 +447,12 @@
 <section class="hero">
   <div class="wrap hero-grid">
     <div>
-      <div class="eyebrow">// for cycling, skiing, running, motorbiking and anything with a GPS trace</div>
+      <div class="eyebrow">// for flights, trains, cycling, skiing, running, motorbiking and anything with a GPS trace</div>
       <h1>Your GPS data,<br>burned into<br>the <span class="accent">footage</span>.</h1>
-      <p class="lede">Contour overlays speed, gradient, elevation and more from your GPS watch, bike computer or phone straight onto your footage — the climb, the powder run, the long run or the mountain pass. Rendered entirely on your phone. No uploads, no cloud, nothing leaves your device.</p>
+      <p class="lede">Contour overlays speed, gradient, elevation and more from your GPS watch, bike computer or phone straight onto your footage: the climb, the powder run, the mountain pass or the landing. Made entirely on your phone. Your video and GPS file are never uploaded.</p>
       <div class="cta-row">
         <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.contourmap.contour">Get it on Google Play</a>
-        <a class="btn btn-ghost" href="#how">See how it works</a>
+        <a class="btn btn-ghost" href="#replay">See the new flight replay</a>
       </div>
     </div>
 
@@ -484,19 +495,45 @@
 
 <div class="stats-strip">
   <div class="wrap">
-    <div class="stat"><b>0</b> uploads — everything renders on-device</div>
+    <div class="stat"><b>0</b> uploads of your video or GPS file</div>
     <div class="stat"><b>6</b> languages, with more on the way</div>
-    <div class="stat"><b>6</b> overlay styles to pick from</div>
+    <div class="stat"><b>7</b> overlay styles to pick from</div>
     <div class="stat"><b>30s</b> segments, ready for Strava</div>
   </div>
 </div>
+
+<section class="section" id="replay">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">// new in the December 2026 update</div>
+      <h2>Your flight or train trip, replayed on the video.</h2>
+      <p>Filmed out of the window? The Flight / train replay style shows height, speed, a small map and a height profile, with your aircraft or train moving along both.</p>
+    </div>
+    <div class="replay-grid">
+      <figure class="clip">
+        <video controls muted loop playsinline preload="none" poster="assets/fuji.jpg" src="assets/fuji.mp4" aria-label="Preview: descending past Mount Fuji with height, speed, map and height profile"></video>
+        <figcaption>Past Mount Fuji on the way down to Tokyo.</figcaption>
+      </figure>
+      <figure class="clip">
+        <video controls muted loop playsinline preload="none" poster="assets/haneda-landing.jpg" src="assets/haneda-landing.mp4" aria-label="Preview: landing at Tokyo Haneda with height above the airfield, map and height profile"></video>
+        <figcaption>Landing at Tokyo Haneda, with height above the airfield.</figcaption>
+      </figure>
+      <div class="replay-points">
+        <div><h3>Choose what moves</h3><p>Nine aircraft and train symbols, or a hedgehog, fox, girl or boy in a light aeroplane, an airliner or a bullet train.</p></div>
+        <div><h3>Heights that make sense</h3><p>Show height above sea level, or above the airfield with zero on the runway.</p></div>
+        <div><h3>Record it with Planner Zero One</h3><p>Save the GPX file from a flight recorded in <a class="inline" href="https://plannerzeroone.com/contour">Planner Zero One</a>, our flight planning app, or use a GPX or FIT file from any other app or device.</p></div>
+      </div>
+    </div>
+    <p class="fine">These two clips are previews. Contour's own code drew the panels, but we added them to the videos on a computer, so yours may look slightly different. No sound. Heights are approximate, and nothing here is for navigation. Maps: <a class="inline" href="https://openfreemap.org">OpenFreeMap</a> © <a class="inline" href="https://openmaptiles.org">OpenMapTiles</a>, data from <a class="inline" href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>.</p>
+  </div>
+</section>
 
 <section class="section" id="how">
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow">// how it works</div>
-      <h2>Three steps. No cloud in sight.</h2>
-      <p>Contour follows the same flow every time — pick your files, choose how it looks, generate. Nothing is uploaded at any point.</p>
+      <h2>Three steps, all on your phone.</h2>
+      <p>Contour follows the same flow every time — pick your files, choose how it looks, generate. Your video and GPS file are not uploaded at any point.</p>
     </div>
     <div class="steps">
       <div class="step">
@@ -507,7 +544,7 @@
       <div class="step">
         <div class="num mono">02</div>
         <h3>Set your layout and sync</h3>
-        <p>Choose where the overlay sits. Tap the map to mark where your video starts, or let Contour work it out automatically.</p>
+        <p>Choose where the overlay sits. Contour matches the video to your route by its recording time, or you tap the map where it starts. Then check the timing on a real picture from your video before you make it.</p>
       </div>
       <div class="step">
         <div class="num mono">03</div>
@@ -526,6 +563,14 @@
       <p>Bring a FIT or GPX file from any watch, bike computer or app, plus the video from the same outing.</p>
     </div>
     <div class="use-grid">
+      <div class="feature-small">
+        <h3>Flying</h3>
+        <p>From the cockpit or the window seat: height, ground speed, climb or descent rate, a small map and a height profile.</p>
+      </div>
+      <div class="feature-small">
+        <h3>Train trips</h3>
+        <p>Your speed and route from the window seat, with a bullet train moving along the map.</p>
+      </div>
       <div class="feature-small">
         <h3>Cycling</h3>
         <p>Road, gravel or mountain bike. Show the climb, the gradient and your speed on the descent, with heart rate and cadence when your sensors record them.</p>
@@ -556,7 +601,7 @@
       <div class="feature-lead">
         <div class="tag">Privacy by construction</div>
         <h3>Your footage never leaves your phone.</h3>
-        <p>There's no server, no account, no upload step. Contour reads your files, renders the overlay, and that's it — the same privacy model as editing a photo in your gallery app.</p>
+        <p>There's no account and no upload step. For the small map in the flight and train replay, Contour downloads map squares, which can show the map service roughly where you filmed. You can switch that map off.</p>
       </div>
       <div class="feature-small-grid">
         <div class="feature-small">
@@ -585,8 +630,8 @@
 
     <div class="feature-row">
       <div class="feature-small">
-        <h3>Six overlay styles</h3>
-        <p>Classic Outline, Boxed and Minimal, plus a speedometer Dial, a full-width Strip and Bars. Choose a colour theme and where it sits on screen.</p>
+        <h3>Use just the best part</h3>
+        <p>Pick the start and end of a long video inside Contour. If a clip was already trimmed, Contour warns you so you can line it up.</p>
       </div>
       <div class="feature-small">
         <h3>Cadence buddy</h3>
@@ -600,50 +645,61 @@
   </div>
 </section>
 
+<section class="section" id="styles" style="padding-top: 0;">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">// overlay styles</div>
+      <h2>Every style has a new look.</h2>
+      <p>Besides the flight and train replay there are six styles, in seven colour themes, placed in any corner or in the centre. Outline is now called Readings.</p>
+    </div>
+    <div class="styles-grid">
+      <figure class="style-card"><img src="assets/style-readings.webp" width="1098" height="284" loading="lazy" alt="The Readings style"><figcaption>Readings</figcaption></figure>
+      <figure class="style-card"><img src="assets/style-boxed.webp" width="1098" height="284" loading="lazy" alt="The Boxed style"><figcaption>Boxed</figcaption></figure>
+      <figure class="style-card"><img src="assets/style-minimal.webp" width="1098" height="284" loading="lazy" alt="The Minimal style"><figcaption>Minimal</figcaption></figure>
+      <figure class="style-card"><img src="assets/style-dial.webp" width="1098" height="284" loading="lazy" alt="The Dial style"><figcaption>Dial</figcaption></figure>
+      <figure class="style-card"><img src="assets/style-strip.webp" width="1098" height="284" loading="lazy" alt="The Strip style"><figcaption>Strip</figcaption></figure>
+      <figure class="style-card"><img src="assets/style-bars.webp" width="1098" height="284" loading="lazy" alt="The Bars style"><figcaption>Bars</figcaption></figure>
+    </div>
+  </div>
+</section>
+
 <section class="section" id="screenshots" style="padding-top: 0;">
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow">// see it in action</div>
-      <h2>The real app, not a mockup.</h2>
+      <h2>From files to finished video.</h2>
     </div>
     <div class="screenshots-grid">
       <div class="screenshot-card">
-        <img src="https://res.cloudinary.com/dyznfqowe/image/upload/v1787146546/WhatsApp_Image_2026-08-19_at_14.01.51_wampql.jpg" alt="Contour app screen">
+        <img src="assets/screen-files.webp" loading="lazy" alt="Contour screen: Pick your GPS file and your video.">
         <div class="screenshot-caption">
           <div class="step-label">Step 1</div>
-          <p>Pick your files and get started.</p>
+          <p>Pick your GPS file and your video.</p>
         </div>
       </div>
       <div class="screenshot-card">
-        <img src="https://res.cloudinary.com/dyznfqowe/image/upload/v1787147339/WhatsApp_Image_2026-08-19_at_14.48.24_divhgh.jpg" alt="Contour app screen">
+        <img src="assets/screen-style.webp" loading="lazy" alt="Contour screen: Choose the style, icon and heights.">
         <div class="screenshot-caption">
           <div class="step-label">Step 2</div>
-          <p>Choose your layout and style.</p>
+          <p>Choose the style, icon and heights.</p>
         </div>
       </div>
       <div class="screenshot-card">
-        <img src="https://res.cloudinary.com/dyznfqowe/image/upload/v1787146546/WhatsApp_Image_2026-08-19_at_14.01.52_1_aoasyn.jpg" alt="Contour app screen">
+        <img src="assets/screen-timing.webp" loading="lazy" alt="Contour screen: Slide to a moment you know and line it up.">
         <div class="screenshot-caption">
-          <div class="step-label">Sync it up</div>
-          <p>Tap the map to mark where your video starts.</p>
+          <div class="step-label">Check the timing</div>
+          <p>Slide to a moment you know and line it up.</p>
         </div>
       </div>
       <div class="screenshot-card">
-        <img src="https://res.cloudinary.com/dyznfqowe/image/upload/v1787146546/WhatsApp_Image_2026-08-19_at_14.01.52_3_mkyplz.jpg" alt="Contour app screen">
+        <img src="assets/screen-done.webp" loading="lazy" alt="Contour screen: View, share, or split for Strava.">
         <div class="screenshot-caption">
           <div class="step-label">Done</div>
-          <p>Ready to view, share, or split for Strava.</p>
+          <p>View, share, or split for Strava.</p>
         </div>
       </div>
     </div>
-
-    <div class="video-card">
-      <video controls playsinline preload="metadata">
-        <source src="https://res.cloudinary.com/dyznfqowe/video/upload/v1787144839/WhatsApp_Video_2026-08-19_at_14.06.36_gz9zc2.mp4" type="video/mp4">
-        Your browser doesn't support embedded video — <a href="https://res.cloudinary.com/dyznfqowe/video/upload/v1787144839/WhatsApp_Video_2026-08-19_at_14.06.36_gz9zc2.mp4">watch it directly</a> instead.
-      </video>
-    </div>
-
+    <p class="fine">Every step, with pictures: <a class="inline" href="https://plannerzeroone.com/guide/contour">Contour user guide</a>.</p>
   </div>
 </section>
 
@@ -672,6 +728,7 @@
   <div class="wrap">
     <div class="brand-mini">Contour</div>
     <div class="foot-links">
+      <a href="https://plannerzeroone.com/guide/contour">User guide</a>
       <a href="https://privacy.contour-map.com">Privacy Policy</a>
       <a href="mailto:admin@contour-map.com">admin@contour-map.com</a>
       <span>&copy; 2026 Contour</span>
